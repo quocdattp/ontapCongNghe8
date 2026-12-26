@@ -2270,7 +2270,10 @@ const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzDClxIkLii5L
           });
         }
       } catch (err) {
-        sendResultToGoogleSheet({
+        // Ignore persistence errors gracefully
+      }
+
+      sendResultToGoogleSheet({
         school: appState.student.school,
         name: appState.student.name,
         className: appState.student.className,
@@ -2282,7 +2285,6 @@ const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzDClxIkLii5L
         academic: rank.academic,
         elapsedText: formatClock(appState.totalElapsedSeconds)
       });
-      }
     }
 
     function renderLevelAndTopicAnalysis(scorePct) {
